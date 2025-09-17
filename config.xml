@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.papuapps.papusoundboard" version="1.0.0" xmlns="http://www.w3.org/ns/widgets">
+    <name>Papu soundboard</name>
+    <description>Una aplicación soundboard para Android</description>
+    <author email="jaimegonzalezcampos21400@gmail.com">Jaime G</author>
+    <content src="index.html" />
+    
+    <platform name="android">
+        <allow-intent href="market:*" />
+        <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+        <preference name="android-minSdkVersion" value="22" />
+        <preference name="Orientation" value="portrait" />
+    </platform>
+</widget>

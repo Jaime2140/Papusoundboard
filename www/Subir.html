@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papu Soundboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="loading" class="loading">
+        <i class="fas fa-music app-icon"></i>
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-3" id="loadingText">Inicializando aplicación...</p>
+        <p class="mt-2 small" id="loadingSubtext">Esperando dispositivo...</p>
+    </div>
+
+    <div id="appContent" style="display: none;">
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <button class="btn text-white d-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                    </svg> Papu Soundboard
+                </button>
+            </div>
+        </nav>
+
+        <!-- SIDEBAR -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarLabel">Papu Soundboard</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="Busqueda.html" class="nav-link">Busqueda</a></li>
+                    <li><a href="Subir.html" class="nav-link">Subir</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="container mt-3">
+            <h3 class="mb-4">Subir sonidos</h3>
+
+            <form id="uploadForm">
+                <div class="mb-3">
+                    <label for="modalFileInput" class="form-label">Selecciona uno o más archivos de audio:</label>
+                    <input type="file" class="form-control" id="modalFileInput" accept="audio/*" multiple>
+                </div>
+
+                <div class="mb-3">
+                    <label for="soundName" class="form-label">Nombre del sonido:</label>
+                    <input type="text" class="form-control" id="soundName">
+                </div>
+
+                <div class="mb-3">
+                    <label for="soundCategory" class="form-label">Categoría:</label>
+                    <select class="form-select" id="soundCategory">
+                        <option value="custom">Personalizado</option>
+                        <option value="effects">Efectos</option>
+                        <option value="animals">Animales</option>
+                        <option value="instruments">Instrumentos</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="soundImage" class="form-label">Imagen relacionada:</label>
+                    <input type="file" class="form-control" id="soundImage" accept="image/*">
+                </div>
+
+                <button type="button" class="btn btn-primary" id="confirmUpload">Subir</button>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+    <div id="debugInfo" class="debug-info" style="display: none;"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
